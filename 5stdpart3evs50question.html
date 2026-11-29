@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ધોરણ 5 પર્યાવરણ ('આસપાસ') — સેટ - 3: પ્રકરણ 5 થી 9 (બીજ, જળ એ જ જીવન, પાણી સાથેના પ્રયોગ, મચ્છર, ચઢીએ ઊંચાં ચઢાણ !) (૫૦ પ્રશ્નો)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+            --header-gradient: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0284c7 100%);
+            --card-gradient: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 50%, #fdf2f8 100%);
+            --bg-color: #f1f5f9;
+            --container-bg: #ffffff;
+            --text-color: #0f172a;
+            --heading-color: #1e3a8a;
+            --subheading-color: #64748b;
+            --border-color: #cbd5e1;
+            --card-border: #e2e8f0;
+            --option-bg: #f8fafc;
+            --option-hover: #ede9fe;
+            --option-border: #cbd5e1;
+            --badge-bg: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --correct-bg: #ecfdf5;
+            --correct-border: #34d399;
+            --correct-text: #065f46;
+            --wrong-bg: #fff1f2;
+            --wrong-border: #fb7185;
+            --wrong-text: #9f1239;
+            --exp-box-bg: #f8fafc;
+            --input-bg: #ffffff;
+            --shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.12), 0 8px 10px -6px rgba(30, 58, 138, 0.08);
+            
+            /* Status Colors */
+            --color-answered: #10b981;
+            --color-flagged: #f59e0b;
+            --color-unanswered: #94a3b8;
+            --color-current: #2563eb;
+        }
+
+        body.dark-mode {
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #ec4899 100%);
+            --header-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            --card-gradient: linear-gradient(135deg, #1e1b4b 0%, #1e293b 50%, #0f172a 100%);
+            --bg-color: #030712;
+            --container-bg: #0b1329;
+            --text-color: #f8fafc;
+            --heading-color: #93c5fd;
+            --subheading-color: #94a3b8;
+            --border-color: #334155;
+            --card-border: #1e293b;
+            --option-bg: #1e293b;
+            --option-hover: #2e1065;
+            --option-border: #475569;
+            --badge-bg: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --correct-bg: #064e3b;
+            --correct-border: #059669;
+            --correct-text: #a7f3d0;
+            --wrong-bg: #881337;
+            --wrong-border: #e11d48;
+            --wrong-text: #fecdd3;
+            --exp-box-bg: #0f172a;
+            --input-bg: #1e293b;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body { 
+            font-family: 'Noto Sans Gujarati', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            padding: 14px; 
+            display: flex; 
+            justify-content: center; 
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .container { 
+            background-color: var(--container-bg); 
+            max-width: 1000px; 
+            width: 100%; 
+            border-radius: 18px; 
+            box-shadow: var(--shadow); 
+            padding: 24px; 
+            position: relative;
+            border: 1.5px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 6px; }
+            .container { padding: 14px; border-radius: 12px; }
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-pill {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .theme-toggle-btn {
+            background: var(--option-bg);
+            color: var(--text-color);
+            border: 1.5px solid var(--border-color);
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .theme-toggle-btn:hover {
+            transform: scale(1.04);
+            border-color: #3b82f6;
+        }
+
+        .banner-title {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 900;
+            margin: 5px 0 8px 0;
+            line-height: 1.3;
+        }
+
+        .banner-sub {
+            color: var(--subheading-color);
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Login Screen */
+        #loginScreen {
+            max-width: 480px;
+            margin: 15px auto;
+            background: var(--card-gradient);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1.5px solid var(--border-color);
+        }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 13.5px; color: var(--heading-color); }
+        input[type="text"], input[type="tel"], input[type="email"] { 
+            width: 100%; 
+            padding: 11px 14px; 
+            border: 1.5px solid var(--border-color); 
+            border-radius: 8px; 
+            font-size: 14.5px; 
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+        input:focus { outline: none; border-color: #2563eb; }
+
+        .btn-gradient { 
+            background: var(--primary-gradient); 
+            color: white; 
+            border: none; 
+            padding: 12px 18px; 
+            font-size: 15px; 
+            font-weight: 800; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            width: 100%; 
+            transition: all 0.25s; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            font-family: inherit;
+        }
+        .btn-gradient:hover { opacity: 0.95; transform: translateY(-1.5px); }
+        .btn-gradient:disabled { background: #94a3b8; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .otp-box { 
+            background: var(--container-bg); 
+            border: 2px dashed #3b82f6; 
+            padding: 16px; 
+            border-radius: 10px; 
+            margin-top: 16px; 
+            display: none; 
+            text-align: center;
+        }
+
+        /* Test Main Layout: Single column (Questions on Top, Palette at Bottom) */
+        .quiz-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .quiz-main-card {
+            background: var(--container-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 420px;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .quiz-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1.5px solid var(--border-color); 
+            padding-bottom: 12px; 
+            margin-bottom: 18px; 
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .timer-badge { 
+            font-size: 15px; 
+            font-weight: 800; 
+            color: #ef4444; 
+            background: #fee2e2;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        body.dark-mode .timer-badge { background: #450a0a; color: #fca5a5; }
+
+        .unit-badge { 
+            display: inline-block; 
+            background: var(--badge-bg); 
+            color: white; 
+            padding: 5px 12px; 
+            border-radius: 20px; 
+            font-size: 12px; 
+            font-weight: 700; 
+            margin-bottom: 14px; 
+        }
+
+        .question-text {
+            font-size: 18px;
+            line-height: 1.65;
+            margin-bottom: 22px;
+            font-weight: 700;
+            color: var(--text-color);
+            white-space: pre-wrap;
+            tab-size: 4;
+        }
+
+        .option-label { 
+            display: flex;
+            align-items: center;
+            background: var(--option-bg); 
+            padding: 14px 18px; 
+            margin-bottom: 12px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            line-height: 1.5; 
+            border: 1.5px solid var(--option-border); 
+            transition: all 0.2s;
+            font-size: 15.5px;
+        }
+        .option-label:hover { 
+            background: var(--option-hover); 
+            border-color: #3b82f6;
+            transform: translateX(4px);
+        }
+        .option-label input[type="radio"] {
+            margin-right: 14px;
+            transform: scale(1.25);
+            accent-color: #2563eb;
+            cursor: pointer;
+        }
+
+        .quiz-actions-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1.5px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-buttons-group {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-prev, .btn-next, .btn-flag {
+            padding: 10px 18px;
+            font-size: 14.5px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+        .btn-prev { background: #64748b; color: white; }
+        .btn-prev:hover { background: #475569; }
+        .btn-next { background: var(--primary-gradient); color: white; }
+        .btn-next:hover { opacity: 0.95; }
+
+        .btn-flag {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1.5px solid #f59e0b;
+        }
+        body.dark-mode .btn-flag {
+            background: #451a03;
+            color: #fde68a;
+            border-color: #d97706;
+        }
+        .btn-flag.active-flag {
+            background: #f59e0b;
+            color: white;
+            border-color: #b45309;
+        }
+
+        /* Question Palette at the Bottom */
+        .palette-bottom-card {
+            background: var(--card-gradient);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .palette-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--heading-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .legend-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 12px;
+            font-weight: 700;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-dot { width: 11px; height: 11px; border-radius: 50%; }
+
+        /* Multi-column grid for 50 questions */
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+            gap: 8px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 6px 4px;
+        }
+        .q-pill {
+            padding: 8px 0;
+            border-radius: 7px;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-align: center;
+            cursor: pointer;
+            border: 1.5px solid var(--border-color);
+            background: var(--container-bg);
+            color: var(--text-color);
+            transition: all 0.15s ease;
+            position: relative;
+        }
+        .q-pill:hover { transform: scale(1.08); z-index: 2; }
+        .q-pill.status-current {
+            border-color: #2563eb !important;
+            box-shadow: 0 0 0 2.5px #2563eb;
+            font-weight: 900;
+        }
+        .q-pill.status-answered {
+            background: #10b981 !important;
+            color: white !important;
+            border-color: #059669 !important;
+        }
+        .q-pill.status-flagged {
+            background: #f59e0b !important;
+            color: white !important;
+            border-color: #d97706 !important;
+        }
+        .q-pill.status-flagged::after {
+            content: '🚩';
+            position: absolute;
+            top: -6px;
+            right: -3px;
+            font-size: 9px;
+        }
+
+        /* Result Screen Styles */
+        .result-summary-card {
+            background: var(--card-gradient);
+            border: 2px solid var(--border-color);
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .score-pill {
+            display: inline-block;
+            font-size: 32px;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 6px 0;
+        }
+
+        .res-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+        @media (max-width: 600px) {
+            .res-stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .res-stat-box {
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: 700;
+            color: white;
+            font-size: 12px;
+        }
+
+        /* Result Tabs Navigation */
+        .result-tabs-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+        .res-tab-btn {
+            padding: 9px 16px;
+            font-size: 13.5px;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1.5px solid var(--border-color);
+            background: var(--option-bg);
+            color: var(--text-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .res-tab-btn:hover { border-color: #2563eb; }
+        .res-tab-btn.active-tab {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Review Item Style */
+        .review-item {
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            border: 1.5px solid var(--card-border);
+            transition: all 0.2s;
+            background: var(--container-bg);
+        }
+        .review-item.is-correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-text);
+        }
+        .review-item.is-wrong {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: var(--wrong-text);
+        }
+
+        .exp-box {
+            background: var(--exp-box-bg);
+            color: var(--text-color);
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            border-left: 4px solid #2563eb;
+        }
+
+        .blank-q-card {
+            background: var(--container-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .msg-box {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .msg-error { background-color: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
+        .msg-info { background-color: #dcfce7; color: #166534; border: 1px solid #4ade80; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- હેડર અને થીમ ટોગલ -->
+    <header class="header-top">
+        <span class="tag-pill"><i class="fa-solid fa-leaf"></i> ધોરણ 5 પર્યાવરણ ('આસપાસ') — સેટ - 3 (પ્રશ્ન 76 થી 125)</span>
+        <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleDarkMode()">
+            <i class="fa-solid fa-moon"></i> ડાર્ક મોડ
+        </button>
+    </header>
+
+    <!-- નોટિસ બોક્સ -->
+    <div id="noticeMsg" class="msg-box"></div>
+
+    <!-- ૧. પ્રવેશ અને OTP સ્ક્રીન -->
+    <section id="loginScreen">
+        <div style="text-align: center; margin-bottom: 18px;">
+            <div style="font-size: 32px; color: #2563eb; margin-bottom: 4px;"><i class="fa-solid fa-book-open-reader"></i></div>
+            <h1 class="banner-title" style="font-size: 20px;">ધોરણ 5 પર્યાવરણ ('આસપાસ') — સેટ - 3<br>પ્રકરણ 5 થી 9 (બીજ, જળ એ જ જીવન, પાણી સાથેના પ્રયોગ, મચ્છર, ચઢીએ ઊંચાં ચઢાણ !)</h1>
+            <p class="banner-sub" style="margin-bottom: 10px;">પ્રશ્ન ૭૬ થી ૧૨૫ | GPSC • TET-1/2 • TAT • HTAT • શિક્ષણ સેવા વર્ગ 1-2</p>
+        </div>
+
+        <div class="form-group">
+            <label for="name">👤 પૂરું નામ:</label>
+            <input type="text" id="name" placeholder="તમારું પૂરું નામ દાખલ કરો">
+        </div>
+        <div class="form-group">
+            <label for="phone">📱 મોબાઇલ નંબર:</label>
+            <input type="tel" id="phone" placeholder="૧૦ અંકનો સાચો મોબાઇલ નંબર" maxlength="10">
+        </div>
+        <div class="form-group">
+            <label for="email">📧 ઇમેઇલ આઇડી:</label>
+            <input type="email" id="email" placeholder="તમારું સાચું ઈમેઈલ આઈડી લખો">
+        </div>
+
+        <button id="getOtpBtn" class="btn-gradient" onclick="requestOTP()">
+            <i class="fa-solid fa-paper-plane"></i> OTP મેળવો અને આગળ વધો
+        </button>
+
+        <div id="otpContainer" class="otp-box">
+            <p style="margin: 0 0 10px 0; color: var(--heading-color); font-weight: 700; font-size: 13px;">
+                📩 આપના ઈમેઈલ પર ૪ અંકનો સુરક્ષિત OTP મોકલવામાં આવ્યો છે:
+            </p>
+            <div class="form-group" style="max-width: 200px; margin: 0 auto 12px auto;">
+                <input type="text" id="otpInput" placeholder="૪ અંક OTP" maxlength="4" style="text-align: center; font-size: 20px; letter-spacing: 5px; font-weight: 800;">
+            </div>
+            <button id="verifyBtn" class="btn-gradient" onclick="verifyAndStart()" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
+                <i class="fa-solid fa-unlock-keyhole"></i> OTP ચકાસો અને મોક ટેસ્ટ શરૂ કરો
+            </button>
+        </div>
+    </section>
+
+    <!-- ૨. મોક ટેસ્ટ સ્ક્રીન (ઉપર પ્રશ્ન અને વિકલ્પ, નીચે પેલેટ) -->
+    <section id="quizScreen" style="display: none;">
+        <div class="quiz-layout">
+            <!-- Top Section: Main Question Card -->
+            <div class="quiz-main-card">
+                <div>
+                    <div class="quiz-header">
+                        <div>
+                            <span id="qProgress" style="font-weight: 800; font-size: 16px; color: var(--heading-color);">પ્રશ્ન ૧ / ૫૦</span>
+                        </div>
+                        <div class="timer-badge">
+                            <i class="fa-regular fa-clock"></i> <span id="timerDisplay">૦૦:૦૦</span>
+                        </div>
+                    </div>
+                    <div class="question-box">
+                        <div id="unitBadge" class="unit-badge"></div>
+                        <div id="questionText" class="question-text"></div>
+                        <div id="optionsContainer"></div>
+                    </div>
+                </div>
+
+                <div class="quiz-actions-bar">
+                    <button id="flagBtn" class="btn-flag" onclick="toggleFlagCurrentQuestion()">
+                        <i class="fa-regular fa-bookmark"></i> Flag (રિવ્યુ માટે)
+                    </button>
+                    <div class="nav-buttons-group">
+                        <button id="prevBtn" class="btn-prev" onclick="prevQuestion()"><i class="fa-solid fa-arrow-left"></i> પાછળ</button>
+                        <button id="nextBtn" class="btn-next" onclick="nextQuestion()">આગળ <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section: Question Palette, Status Legend & Submit Button -->
+            <div class="palette-bottom-card">
+                <div class="palette-title">
+                    <span><i class="fa-solid fa-table-cells"></i> પ્રશ્ન પેલેટ (૫૦ પ્રશ્નોની સ્થિતિ)</span>
+                    <span id="answeredCountBadge" style="font-size: 12px; background: #10b981; color: white; padding: 4px 10px; border-radius: 12px;">0 / 50 પૂર્ણ</span>
+                </div>
+
+                <div class="legend-grid">
+                    <div class="legend-item"><div class="legend-dot" style="background:#10b981;"></div> જવાબ આપેલ</div>
+                    <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div> Flag / રિવ્યુ</div>
+                    <div class="legend-item"><div class="legend-dot" style="background:#94a3b8;"></div> બાકી પ્રશ્ન</div>
+                    <div class="legend-item"><div class="legend-dot" style="background:#2563eb;"></div> ચાલુ પ્રશ્ન</div>
+                </div>
+
+                <div class="palette-grid" id="questionGridContainer"></div>
+
+                <div style="text-align: right; margin-top: 6px;">
+                    <button class="btn-gradient" onclick="confirmSubmitQuiz()" style="max-width: 280px; margin-left: auto; background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); padding: 11px 18px; font-size: 14.5px;">
+                        <i class="fa-solid fa-circle-check"></i> કસોટી સબમિટ કરો
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ૩. પરિણામ સ્ક્રીન (Multi-Tab Review System) -->
+    <section id="resultScreen" style="display: none;">
+        <div class="result-summary-card">
+            <h2 style="color: var(--heading-color); font-size: 20px; font-weight: 900; margin-bottom: 6px;">
+                🎉 કસોટી મૂલ્યાંકન અહેવાલ
+            </h2>
+            <p style="margin: 3px 0; font-size: 14px;"><strong>પરીક્ષાર્થી:</strong> <span id="resName"></span> | <strong>સંપર્ક:</strong> <span id="resPhone"></span></p>
+            <p style="margin: 3px 0; font-size: 13px; color: var(--subheading-color);"><strong>વિષય:</strong> ધોરણ 5 પર્યાવરણ ('આસપાસ') — સેટ - 3 (પ્રકરણ 5 થી 9: બીજ, જળ એ જ જીવન, પાણી સાથેના પ્રયોગ, મચ્છર, ચઢીએ ઊંચાં ચઢાણ !) | ૫૦ પ્રશ્નો</p>
+            
+            <div class="score-pill" id="resScore">0 / 50</div>
+            <div style="font-size: 17px; font-weight: 800; color: #10b981;" id="resPercent">0%</div>
+
+            <div class="res-stats-grid">
+                <div class="res-stat-box" style="background:#10b981;">
+                    <div>સાચા ઉત્તર</div>
+                    <div style="font-size: 18px; font-weight: 900;" id="resCorrectCount">0</div>
+                </div>
+                <div class="res-stat-box" style="background:#ef4444;">
+                    <div>ખોટા ઉત્તર</div>
+                    <div style="font-size: 18px; font-weight: 900;" id="resWrongCount">0</div>
+                </div>
+                <div class="res-stat-box" style="background:#f59e0b;">
+                    <div>રિવ્યુ/Flagged</div>
+                    <div style="font-size: 18px; font-weight: 900;" id="resFlagCount">0</div>
+                </div>
+                <div class="res-stat-box" style="background:#2563eb;">
+                    <div>લીધેલો સમય</div>
+                    <div style="font-size: 15px; font-weight: 900; margin-top: 2px;" id="resTime">00:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ૩ અલગ ટેબ (વિભાગો) -->
+        <div class="result-tabs-nav">
+            <button class="res-tab-btn active-tab" id="tabBtnWrong" onclick="switchResultTab('wrong')">
+                <i class="fa-solid fa-triangle-exclamation" style="color: #ef4444;"></i> ❌ માત્ર ખોટા પડેલા પ્રશ્નો
+            </button>
+            <button class="res-tab-btn" id="tabBtnAnswers" onclick="switchResultTab('answers')">
+                <i class="fa-solid fa-square-check" style="color: #10b981;"></i> 📋 ઉત્તરવહી & સમજૂતી
+            </button>
+            <button class="res-tab-btn" id="tabBtnBlank" onclick="switchResultTab('blank')">
+                <i class="fa-solid fa-file-lines" style="color: #2563eb;"></i> 📝 મૂળ પ્રશ્નપત્ર (પ્રેક્ટિસ)
+            </button>
+        </div>
+
+        <!-- ટેબ ૧: માત્ર ખોટા પડેલા પ્રશ્નો -->
+        <div id="tabContentWrong">
+            <div id="wrongQuestionsList"></div>
+        </div>
+
+        <!-- ટેબ ૨: આપેલા જવાબો સાથેનું પ્રશ્નપત્ર -->
+        <div id="tabContentAnswers" style="display: none;">
+            <div id="allAnswersList"></div>
+        </div>
+
+        <!-- ટેબ ૩: મૂળ પ્રશ્નપત્ર (Blank Question Paper) -->
+        <div id="tabContentBlank" style="display: none;">
+            <div id="blankQuestionsList"></div>
+        </div>
+    </section>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-khogtnFjvjzRuv_ieBYJfx0TAxluM9OfoXlf72h9Yce14rdQu9_Xbmx3fnprk5Q30g/exec";
+
+// ૫૦ પ્રશ્નોનો ડેટાસેટ (ધોરણ 5 પર્યાવરણ ('આસપાસ') — સેટ - 3: પ્રકરણ 5 થી 9)
+const questions = [
+  {
+    "q": "પ્રશ્ન 76: પ્રકરણ 5 (‘બીજ, બીજ, બીજ’) માં ગોપાલની માતાએ આઠ વ્યક્તિઓ માટે બે વાટકી ચણા પલાળવાનું કહ્યું હતું, પરંતુ ગોપાલે ચાર વાટકી ચણા પલાળી દીધા. સવારે ચણા વાસણમાંથી ઊભરાઈને બહાર આવી ગયા, ત્યારે તેની માતાએ બાકીના અડધા ચણાનું શું કર્યું?",
+    "options": [
+      "તેને તડકામાં સૂકવી દીધા.",
+      "તેને ભીના કપડામાં બાંધીને ફણગાવવા માટે લટકાવી દીધા (કાકી માટે).",
+      "તેને ફ્રીજમાં મૂકી દીધા.",
+      "તેને પક્ષીઓને ચણ તરીકે નાખી દીધા."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 5: બીજ, બીજ, બીજ (પાના નં.: 42)",
+    "exp": "ગોપાલની માતાએ અડધા ચણાનું શાક બનાવવાનું અને બાકીના અડધા ચણા ભીના કપડામાં બાંધીને ફણગાવવા માટે લટકાવી દીધા, કારણ કે ડૉક્ટરે તેની કાકીને ફણગાવેલાં કઠોળ ખાવાની સલાહ આપી હતી."
+  },
+  {
+    "q": "પ્રશ્ન 77: ચણાના અંકુરણના ત્રણ વાટકીના પ્રયોગમાં (વાટકી 1: માત્ર પાણીમાં ડૂબાડેલા ચણા, વાટકી 2: ભીના કપડા/રૂમાં વીંટેલા ચણા, વાટકી 3: કોરા ચણા) કઈ વાટકીના બીજમાં અંકુર ફૂટશે અને કેમ?",
+    "options": [
+      "વાટકી 1 માં, કારણ કે તેને પૂરતું પાણી મળે છે.",
+      "વાટકી 2 માં, કારણ કે તેને હવા અને પાણી (ભેજ) બંને યોગ્ય પ્રમાણમાં મળે છે.",
+      "વાટકી 3 માં, કારણ કે તેને માત્ર હવા મળે છે.",
+      "વાટકી 1 અને 2 બંનેમાં સરખા પ્રમાણમાં અંકુર ફૂટશે."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 5: બીજ, બીજ, બીજ (પાના નં.: 43)",
+    "exp": "બીજના અંકુરણ માટે હવા અને પાણી (ભેજ) બંને જરૂરી છે. વાટકી 1 માં હવા મળતી નથી અને વાટકી 3 માં પાણી મળતું નથી; માત્ર વાટકી 2 માં હવા અને પાણી બંને મળતાં અંકુર ફૂટે છે."
+  },
+  {
+    "q": "પ્રશ્ન 78: પાના નં. 43 પર આપેલી ‘શિક્ષક માટે’ નોંધ મુજબ, બીજના અંકુરણના સમયમાં ફેરફાર થવા માટે રૂમના વાતાવરણનાં કયાં બે પરિબળો જવાબદાર હોઈ શકે છે?",
+    "options": [
+      "પ્રકાશ અને પવન",
+      "તાપમાન અને ભેજનું પ્રમાણ",
+      "માટીનો પ્રકાર અને ખાતર",
+      "વાટકીનું કદ અને ઊંડાઈ"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 5: બીજ, બીજ, બીજ (પાના નં.: 43)",
+    "exp": "‘શિક્ષક માટે’ નોંધ મુજબ, પ્રયોગ કરતી વખતે રૂમના વાતાવરણમાં તાપમાન અને ભેજનું પ્રમાણ કેટલું છે, તેના આધારે બીજના અંકુરણના સમયમાં ફેરફાર થઈ શકે છે."
+  },
+  {
+    "q": "પ્રશ્ન 79: ‘કળશપર્ણ’ (શિકારી છોડ) અંગે નીચેનામાંથી કયું વિધાન અસત્ય છે?",
+    "options": [
+      "તે ઉંદર, દેડકાં, કીડી-મંકોડા અને નાનાં જીવજંતુઓનો શિકાર કરી ખાઈ જાય છે.",
+      "તે ઑસ્ટ્રેલિયા, ઈન્ડોનેશિયા અને ભારતના મેઘાલય રાજ્યમાં જોવા મળે છે.",
+      "તેનો આકાર કળશ જેવો અને મોઢું પર્ણથી ઢંકાયેલું હોય છે.",
+      "તે ખાસ પ્રકારનો અવાજ ઉત્પન્ન કરીને જીવજંતુઓને પોતાના તરફ આકર્ષે છે."
+    ],
+    "ans": 3,
+    "unit": "પ્રકરણ 5: બીજ, બીજ, બીજ (પાના નં.: 46)",
+    "exp": "કળશપર્ણ અવાજ નહીં, પરંતુ ખાસ પ્રકારની સુગંધ છોડે છે, જેના કારણે જીવજંતુઓ તેના તરફ આકર્ષાય છે અને તેના મોઢામાં ફસાઈ જાય છે."
+  },
+  {
+    "q": "પ્રશ્ન 80: ‘વેલ્ક્રો’ (Velcro) ની શોધ અંગે નીચેના વિધાનો ધ્યાનમાં લો:\nવિધાન 1: ઈ.સ. 1948 માં જ્યોર્જ મેસ્ટ્રલને કૂતરાના શરીર અને પોતાના કપડાં પર ચોંટેલાં બીજ પરથી વેલ્ક્રો બનાવવાનો વિચાર આવ્યો હતો.\nવિધાન 2: સૂક્ષ્મદર્શક યંત્રથી અવલોકન કરતાં તેમણે જોયું કે બીજ ઉપર નાના-નાના હૂક હતા, જેની મદદથી તે કપડાં પર સહેલાઈથી ચોંટી જતાં હતાં.\nઉપરનામાંથી કયું/કયાં વિધાન સાચું/સાચાં છે?",
+    "options": [
+      "માત્ર વિધાન 1 સાચું છે.",
+      "માત્ર વિધાન 2 સાચું છે.",
+      "વિધાન 1 અને 2 બંને સાચાં છે.",
+      "વિધાન 1 અને 2 બંને ખોટાં છે."
+    ],
+    "ans": 2,
+    "unit": "પ્રકરણ 5: બીજ, બીજ, બીજ (પાના નં.: 48)",
+    "exp": "ઈ.સ. 1948 માં જ્યોર્જ મેસ્ટ્રલે સૂક્ષ્મદર્શક યંત્રથી બીજ પરના નાના હૂક જોઈને પ્રકૃતિમાંથી પ્રેરણા લઈ ‘વેલ્ક્રો’ ની શોધ કરી હતી."
+  },
+  {
+    "q": "પ્રશ્ન 81: નીચેનામાંથી કયા છોડની શિંગો પાકી જાય ત્યારે તે જાતે જ ફાટી જાય છે અને બીજ બહાર ફેંકાઈને દૂર સુધી ફેલાય છે?",
+    "options": [
+      "વટાણા",
+      "સોયાબીન",
+      "રાજમા",
+      "મગફળી"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 5: બીજ, બીજ, બીજ (પાના નં.: 49)",
+    "exp": "કેટલાક છોડ પોતાનાં બીજને જાતે દૂર સુધી ફેલાવે છે; જેમ કે જ્યારે સોયાબીનની શિંગો પાકી જાય છે ત્યારે તે જાતે ફાટી જાય છે અને બીજ બહાર ફેંકાય છે."
+  },
+  {
+    "q": "પ્રશ્ન 82: આપણા દેશ ભારતમાં મરચાં કયા દેશના વેપારીઓ અને કયા ખંડ/પ્રદેશમાંથી લાવ્યા હતા?",
+    "options": [
+      "અંગ્રેજ વેપારીઓ — આફ્રિકાથી",
+      "પોર્ટુગલ દેશના વેપારીઓ — દક્ષિણ અમેરિકાથી",
+      "ડચ વેપારીઓ — યુરોપથી",
+      "ફ્રેન્ચ વેપારીઓ — ચીનથી"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 5: બીજ, બીજ, બીજ (પાના નં.: 49)",
+    "exp": "પાઠ્યપુસ્તક મુજબ, મરચાં પોર્ટુગલ દેશના વેપારીઓ દક્ષિણ અમેરિકાથી ભારતમાં લાવ્યા હતા."
+  },
+  {
+    "q": "પ્રશ્ન 83: ‘બટાટા, મરચાં, ચાય જી’ કવિતાના આધારે કયો છોડ કયા દેશ/ખંડમાંથી આવ્યો તેનાં સાચાં જોડકાં જોડો:\nવિભાગ - અ (છોડ/પાક):\n1. મગફળી, બટાટા, ટામેટાં | 2. ભીંડાં અને કૉફી | 3. કોબીજ અને વટાણા | 4. સોયાબીન\nવિભાગ - બ (મૂળ સ્થળ):\n(a) આફ્રિકા | (b) યુરોપ | (c) દક્ષિણ અમેરિકા | (d) ચીન (ત્યાંથી અમેરિકા થઈને ભારત)",
+    "options": [
+      "1-c, 2-a, 3-b, 4-d",
+      "1-a, 2-c, 3-b, 4-d",
+      "1-c, 2-b, 3-a, 4-d",
+      "1-d, 2-a, 3-b, 4-c"
+    ],
+    "ans": 0,
+    "unit": "પ્રકરણ 5: બીજ, બીજ, બીજ (પાના નં.: 50)",
+    "exp": "કવિતા મુજબ, દક્ષિણ અમેરિકાથી મરચાં, મગફળી, બટાટા, ગવાર અને ટામેટાં; આફ્રિકાથી ભીંડાં અને કૉફી; યુરોપથી કોબીજ અને વટાણા; તથા ચીનથી અમેરિકા થઈને સોયાબીન ભારતમાં આવ્યાં."
+  },
+  {
+    "q": "પ્રશ્ન 84: ‘બટાટા, મરચાં, ચાય જી’ કવિતા મુજબ, નીચેનામાંથી કયો સમૂહ સંપૂર્ણપણે ભારતની દેશી પેદાશો નો છે?",
+    "options": [
+      "રીંગણ, મૂળા, વાલોળ, કારેલાં, પાલક, પરવળ",
+      "કેરી, સંતરાં, બોર, કેળાં, ટામેટાં, ભીંડાં",
+      "ધાણા, મેથી, કોબીજ, વટાણા, કારેલાં",
+      "રીંગણ, બટાટા, મરચાં, કેળાં, પાલક"
+    ],
+    "ans": 0,
+    "unit": "પ્રકરણ 5: બીજ, બીજ, બીજ (પાના નં.: 50)",
+    "exp": "કવિતા મુજબ રીંગણ, મૂળા, વાલોળ, કારેલાં, કેરી, સંતરાં, બોર, કેળાં, પાલક, પરવળ, ધાણા અને મેથી એ ભારતની દેશી પેદાશો છે (જ્યારે ટામેટાં, ભીંડાં, કોબીજ, વટાણા, બટાટા, મરચાં વિદેશથી આવેલાં છે)."
+  },
+  {
+    "q": "પ્રશ્ન 85: પ્રકરણ 6 (‘જળ એ જ જીવન’) માં દર્શાવેલ ‘ગડસીસર’ તળાવ અંગે નીચેનામાંથી કયું વિધાન અયોગ્ય છે?",
+    "options": [
+      "‘સર’ નો અર્થ તળાવ થાય છે.",
+      "જેસલમેરના રાજા ગડસીએ લગભગ 650 વર્ષ પહેલાં લોકોની મદદથી તે બનાવ્યું હતું.",
+      "તેની રચના એવી હતી કે એક તળાવ ભરાય એટલે વધારાનું પાણી બીજા તળાવમાં જાય અને આ રીતે ક્રમશઃ કુલ 9 તળાવ ભરાતાં.",
+      "આજે પણ આ નવેય તળાવો વરસાદના પાણીથી સંપૂર્ણ ભરાય છે અને આખા જેસલમેરને પાણી પૂરું પાડે છે."
+    ],
+    "ans": 3,
+    "unit": "પ્રકરણ 6: જળ એ જ જીવન (પાના નં.: 51)",
+    "exp": "આજે ગડસીસરનો ઉપયોગ થતો નથી; તે નવ તળાવોની વચ્ચે ઘણીબધી ઈમારતો અને બહુમાળી મકાનો આવી ગયાં હોવાથી હવે તેમાં પાણી ભરાતું નથી અને વરસાદનું પાણી વેડફાઈ જાય છે."
+  },
+  {
+    "q": "પ્રશ્ન 86: હજારો વર્ષ પહેલાં ભારતમાં આવેલા મુસાફર અલ-બિરુની કયા દેશમાંથી આવ્યા હતા?",
+    "options": [
+      "અફઘાનિસ્તાન",
+      "ઉઝબેકિસ્તાન",
+      "ઈરાન",
+      "મોરોક્કો"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 6: જળ એ જ જીવન (પાના નં.: 52)",
+    "exp": "અલ-બિરુની જે જગ્યાએથી ભારત આવ્યા હતા, તે હવે ઉઝબેકિસ્તાન કહેવાય છે."
+  },
+  {
+    "q": "પ્રશ્ન 87: અલ-બિરુનીએ ભારતનાં તળાવો વિશે કરેલી નોંધ મુજબ, તળાવ પર ભીડ ઓછી થાય તે માટે કઈ ખાસ વ્યવસ્થા કરવામાં આવતી હતી?",
+    "options": [
+      "સ્ત્રીઓ અને પુરુષો માટે અલગ-અલગ સમય નક્કી કરાતો હતો.",
+      "ઉપર જવાનાં અને નીચે આવવાનાં પગથિયાં જુદાં-જુદાં હતાં.",
+      "તળાવની ચારેબાજુ ઊંચી દીવાલો બાંધવામાં આવતી હતી.",
+      "પાણી ભરવા માટે માત્ર ચબૂતરાનો જ ઉપયોગ થતો હતો."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 6: જળ એ જ જીવન (પાના નં.: 52)",
+    "exp": "અલ-બિરુનીએ નોંધ્યું હતું કે અહીંના લોકો મોટા પથ્થરોની થપ્પીઓ અને લોખંડના સળિયા જોડી ચબૂતરા બનાવે છે તથા તેની વચ્ચે લાંબી દાદરની હારમાં ઉપર જવાના અને નીચે આવવાના પગથિયાં જુદાં-જુદાં હોવાથી ભીડ ઓછી થાય છે."
+  },
+  {
+    "q": "પ્રશ્ન 88: પ્રવેશદ્વારની સંખ્યા મુજબ વાવના ચાર પ્રકારોનાં સાચાં જોડકાં જોડો:\nવિભાગ - અ (વાવનો પ્રકાર):\n1. નંદા | 2. ભદ્રા | 3. જયા | 4. વિજયા\nવિભાગ - બ (પ્રવેશદ્વારની સંખ્યા):\n(a) ચાર પ્રવેશદ્વાર | (b) ત્રણ પ્રવેશદ્વાર | (c) બે પ્રવેશદ્વાર | (d) એક પ્રવેશદ્વાર",
+    "options": [
+      "1-d, 2-c, 3-b, 4-a",
+      "1-d, 2-b, 3-c, 4-a",
+      "1-c, 2-d, 3-b, 4-a",
+      "1-a, 2-b, 3-c, 4-d"
+    ],
+    "ans": 0,
+    "unit": "પ્રકરણ 6: જળ એ જ જીવન (પાના નં.: 53)",
+    "exp": "‘આટલું જાણો’ બોક્સ મુજબ: (1) નંદા — એક પ્રવેશદ્વાર, (2) ભદ્રા — બે પ્રવેશદ્વાર, (3) જયા — ત્રણ પ્રવેશદ્વાર, અને (4) વિજયા — ચાર પ્રવેશદ્વાર."
+  },
+  {
+    "q": "પ્રશ્ન 89: ભારતમાં પાણી સાથે જોડાયેલા રિવાજો અંગે નીચેના વિધાનો ધ્યાનમાં લો:\nવિધાન 1: ઉત્તરાખંડમાં લગ્ન પછી નવા ગામમાં આવેલી નવોઢા ઝરણાં અથવા તળાવને પગે લાગે છે.\nવિધાન 2: ગુજરાતનાં ઘણાં ગામોમાં તળાવ છલકાઈ જાય તે દિવસે ગામ કે નગરમાં રજા રાખવામાં આવે છે અને “મેઘલાડુ” ની વહેંચણી કરવામાં આવે છે.\nઉપરનામાંથી કયું/કયાં વિધાન સાચું/સાચાં છે?",
+    "options": [
+      "માત્ર વિધાન 1 સાચું છે.",
+      "માત્ર વિધાન 2 સાચું છે.",
+      "વિધાન 1 અને 2 બંને સાચાં છે.",
+      "વિધાન 1 અને 2 બંને ખોટાં છે."
+    ],
+    "ans": 2,
+    "unit": "પ્રકરણ 6: જળ એ જ જીવન (પાના નં.: 54)",
+    "exp": "પાના નં. 54 મુજબ, ઉત્તરાખંડમાં નવોઢા ઝરણાં/તળાવને પગે લાગે છે અને ગુજરાતનાં ઘણાં ગામોમાં તળાવ છલકાયાની ઉજવણીમાં રજા રખાય છે તથા ‘મેઘલાડુ’ વહેંચાય છે."
+  },
+  {
+    "q": "પ્રશ્ન 90: પાના નં. 55 પર આપેલી ‘શિક્ષક માટે’ ની નોંધ મુજબ, પહેલાંના સમયમાં વાવમાં પાણી ભરવા જનાર વ્યક્તિ ચંપલ બહાર કાઢીને જ જતી — આ રિવાજનો મુખ્ય હેતુ અને ભાવના શું હતી?",
+    "options": [
+      "વાવનાં પગથિયાં ઘસાઈ ન જાય તે માટે.",
+      "કૂવા, વાવ, તળાવ જેવાં ‘જળમંદિરો’ ને પવિત્ર માનવામાં આવતાં અને તેનાથી પાણીની સ્વચ્છતા જળવાઈ રહેતી.",
+      "ચંપલ પહેરીને પગથિયાં ઊતરવાથી લપસી પડવાનો ભય રહેતો.",
+      "માત્ર રાજવી પરિવારના આદેશનું પાલન કરવા માટે."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 6: જળ એ જ જીવન (પાના નં.: 55)",
+    "exp": "‘શિક્ષક માટે’ નોંધ મુજબ, આપણે ત્યાં કૂવા, વાવ, તળાવ વગેરેને પવિત્ર ‘જળમંદિરો’ માનવામાં આવે છે; ચંપલ બહાર કાઢીને જવા જેવા રિવાજોને કારણે પાણીની સ્વચ્છતા જળવાઈ રહેતી."
+  },
+  {
+    "q": "પ્રશ્ન 91: કયા વર્ષમાં જોધપુર અને તેની આજુબાજુના વિસ્તારમાં વરસાદ ન પડતાં લોકોએ જૂની અને ભુલાયેલી વાવ સાફ કરીને તેમાંથી 200 ટ્રક કરતાં વધારે કચરો બહાર કાઢી પાણી મેળવ્યું હતું?",
+    "options": [
+      "ઈ.સ. 1976",
+      "ઈ.સ. 1986",
+      "ઈ.સ. 1996",
+      "ઈ.સ. 2001"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 6: જળ એ જ જીવન (પાના નં.: 56)",
+    "exp": "ઈ.સ. 1986 માં જોધપુર અને આજુબાજુના વિસ્તારમાં વરસાદ ન થતાં લોકોએ પૈસા ભેગા કરી જૂની વાવ સાફ કરી, 200 ટ્રકથી વધુ કચરો કાઢ્યો અને તરસ્યા નગરે પાણી મેળવ્યું."
+  },
+  {
+    "q": "પ્રશ્ન 92: પુનિતાના વિસ્તારમાં આવેલા બે જૂના કૂવા અત્યારે સુકાઈ ગયા છે. પાઠ્યપુસ્તક મુજબ, નીચેનામાંથી કયું કારણ કૂવા સુકાઈ જવા માટે જવાબદાર છે?",
+    "options": [
+      "ઈલેક્ટ્રિક મોટરની મદદથી જમીન/કૂવામાંથી પાણી ખેંચી લેવામાં આવ્યું.",
+      "જે તળાવમાં વરસાદનું પાણી સંગ્રહ થતું તે હવે ત્યાં નથી.",
+      "વૃક્ષો અને બગીચાની આજુબાજુની જમીન સિમેન્ટથી ઢંકાઈ ગઈ છે.",
+      "આપેલ તમામ"
+    ],
+    "ans": 3,
+    "unit": "પ્રકરણ 6: જળ એ જ જીવન (પાના નં.: 56)",
+    "exp": "પાના નં. 56 પર આપેલી ‘આજની વાર્તા’ મુજબ, ઉપરોક્ત ત્રણેય કારણોને લીધે જૂના કૂવાઓનું પાણી સુકાઈ ગયું છે."
+  },
+  {
+    "q": "પ્રશ્ન 93: પાના નં. 58 પર આપેલું પાણીનું બિલ (Water Bill) કઈ સંસ્થાના કયા વિભાગ દ્વારા જારી કરવામાં આવ્યું છે?",
+    "options": [
+      "અમદાવાદ મ્યુનિસિપલ કૉર્પોરેશન — જળસંપત્તિ વિભાગ",
+      "સુરત મ્યુનિસિપલ કૉર્પોરેશન — હાઈડ્રોલિક વિભાગ",
+      "વડોદરા મ્યુનિસિપલ કૉર્પોરેશન — સિંચાઈ વિભાગ",
+      "રાજકોટ મ્યુનિસિપલ કૉર્પોરેશન — પાણી પુરવઠા વિભાગ"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 6: જળ એ જ જીવન (પાના નં.: 58)",
+    "exp": "પાના નં. 58 પર પૂજન પટેલના નામનું જે પાણીનું બિલ દર્શાવાયું છે તે ‘સુરત મ્યુનિસિપલ કૉર્પોરેશન - હાઈડ્રોલિક વિભાગ’ (Surat Municipal Corporation - Hydraulic Department) દ્વારા જારી કરાયેલું છે."
+  },
+  {
+    "q": "પ્રશ્ન 94: રાજસ્થાનના અલવર જિલ્લાના એક ગામમાં રહેતાં દડકીમાઈ ને કયા સમૂહે તળાવ બનાવવામાં મદદ કરી હતી, જેનાથી ગામમાં પાણી અને પ્રાણીઓના ખોરાકની મુશ્કેલી ઓછી થઈ?",
+    "options": [
+      "જલ સંસ્કૃતિ સંઘ",
+      "તરુણ ભારત સંઘ",
+      "ગાંધી શાંતિ પ્રતિષ્ઠાન",
+      "એકલવ્ય સંસ્થા"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 6: જળ એ જ જીવન (પાના નં.: 59)",
+    "exp": "‘તરુણ ભારત સંઘ’ નામના સમૂહે રાજસ્થાનના અલવર જિલ્લામાં રહેતાં દડકીમાઈ અને ગામના લોકો સાથે મળીને તળાવ બનાવ્યું, જેથી દૂધ ઉત્પાદન અને લોકોની કમાણીમાં વધારો થયો."
+  },
+  {
+    "q": "પ્રશ્ન 95: દડકીમાઈ અને ‘તરુણ ભારત સંઘ’ ની જળસંચયની પ્રેરણાદાયી વાર્તા કયા પુસ્તકમાંથી લેવામાં આવી છે?",
+    "options": [
+      "આજ ભી ખરે હૈં તાલાબ",
+      "ચાર ગામની કથા",
+      "પાણીની વાર્તા",
+      "ગડસીસરની ગાથા"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 6: જળ એ જ જીવન (પાના નં.: 59)",
+    "exp": "પાના નં. 59 પર દડકીમાઈની વાર્તાના અંતે સ્પષ્ટ ઉલ્લેખ છે કે આ પ્રસંગ “ચાર ગામની કથા” પુસ્તકમાંથી લેવામાં આવ્યો છે."
+  },
+  {
+    "q": "પ્રશ્ન 96: પ્રકરણ 7 (‘પાણી સાથેના પ્રયોગ’) માં સેજલના અવલોકન મુજબ, ગરમ તેલમાં વણેલી પૂરી મૂકતાં શું થાય છે?",
+    "options": [
+      "પૂરી શરૂઆતથી જ તેલ પર તરવા લાગે છે.",
+      "પહેલાં પૂરી કડાઈના તળિયા સુધી ડૂબી જાય છે અને જેમ તે ફૂલે છે તેમ ઉપર આવીને તેલ પર તરવા લાગે છે.",
+      "પૂરી ફૂલ્યા પછી તળિયે બેસી જાય છે.",
+      "જે પૂરી ફૂલતી નથી તે પણ તરત જ તેલ પર તરવા લાગે છે."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 7: પાણી સાથેના પ્રયોગ (પાના નં.: 60)",
+    "exp": "સેજલે જોયું કે પહેલાં પૂરી કડાઈના તળિયા સુધી ડૂબી ગઈ, પરંતુ જેમ તે ફૂલી તેમ ઉપર આવી અને તેલ પર તરવા લાગી; જ્યારે જે પૂરી ફૂલી નહીં તે તેલ પર તરતી ન હતી."
+  },
+  {
+    "q": "પ્રશ્ન 97: પ્રકરણ 7 માં આપેલી “લાકડાની હોડી પાણીમાં તરશે, પરંતુ સોય ડૂબી જશે!” કવિતાના કવિ કોણ છે અને તે કયા સામયિકમાંથી લેવામાં આવી છે?",
+    "options": [
+      "રાજેશ ઉત્સાહી; ચકમક, ઑગસ્ટ 1985",
+      "શિશિર શોભન અસ્થાના; ચકમક, ડિસેમ્બર 1985",
+      "અનવર ઈસ્લામ; ચકમક, ડિસેમ્બર 1985",
+      "અનીતા રામપાલ; ચકમક, નવેમ્બર 1985"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 7: પાણી સાથેના પ્રયોગ (પાના નં.: 61)",
+    "exp": "પાના નં. 61 પર આપેલી આ કવિતા શિશિર શોભન અસ્થાના દ્વારા લખાયેલી છે અને ચકમક, ડિસેમ્બર, 1985 માંથી લેવામાં આવી છે."
+  },
+  {
+    "q": "પ્રશ્ન 98: ‘મૃત દરિયો’ (Dead Sea) અંગે નીચેનામાંથી કયું વિધાન સાચું છે?",
+    "options": [
+      "તેના એક લિટર પાણીમાં લગભગ 30 ગ્રામ મીઠું હોય છે.",
+      "તેના એક લિટર પાણીમાં લગભગ 300 ગ્રામ મીઠું હોય છે અને તરતાં ન આવડતું હોય તેવો માણસ પણ તેમાં ડૂબતો નથી.",
+      "તેમાં મીઠાનું પ્રમાણ ઓછું હોવાથી વસ્તુઓ ઝડપથી ડૂબી જાય છે.",
+      "તેના પાણીમાં માત્ર લીંબુ જ તરી શકે છે, મનુષ્ય નહીં."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 7: પાણી સાથેના પ્રયોગ (પાના નં.: 63)",
+    "exp": "બધા જ સાગર અને દરિયામાં સૌથી ખારો ‘મૃત દરિયો’ છે, જેના એક લિટર પાણીમાં 300 ગ્રામ મીઠું હોય છે. તેથી જે માણસને તરતાં ન આવડતું હોય તે પણ આ દરિયામાં ડૂબતો નથી."
+  },
+  {
+    "q": "પ્રશ્ન 99: પાના નં. 63 અને 66 પર આપેલી ‘શિક્ષક માટે’ ની નોંધ મુજબ, ધોરણ 5 નાં બાળકો પાસેથી કયા વૈજ્ઞાનિક પારિભાષિક ખ્યાલોની સીધી અપેક્ષા રાખવામાં આવી નથી?",
+    "options": [
+      "ઘનતા (Density) અને બાષ્પીભવન (Evaporation)",
+      "માત્ર દ્રાવ્ય અને અદ્રાવ્ય",
+      "માત્ર ગુરુત્વાકર્ષણ",
+      "માત્ર પાચનતંત્ર"
+    ],
+    "ans": 0,
+    "unit": "પ્રકરણ 7: પાણી સાથેના પ્રયોગ (પાના નં.: 63, 66)",
+    "exp": "પાના નં. 63 ની નોંધમાં “બાળકો ઘનતા વિશે કહે તે અપેક્ષિત નથી” અને પાના નં. 66 ની નોંધમાં “આ ઉંમરનાં બાળકો ‘બાષ્પીભવન’ નો ખ્યાલ સમજે તે અપેક્ષિત નથી, પરંતુ તેના વિશે વિચારવાનું ચાલુ કરી શકે” તેમ જણાવાયું છે."
+  },
+  {
+    "q": "પ્રશ્ન 100: ગાંધીજીએ ઈ.સ. 1930 માં કયા કાયદાના વિરોધમાં અમદાવાદથી દાંડીના દરિયાકિનારે યાત્રા કરી હતી અને તેમનું કયું વિધાન પાઠ્યપુસ્તકમાં ટાંકવામાં આવ્યું છે?",
+    "options": [
+      "જંગલના કાયદાના વિરોધમાં; “જંગલ સૌનું છે.”",
+      "મીઠાના કાયદાના વિરોધમાં; “જે વસ્તુ પ્રકૃતિ તરફથી મફતમાં મળે છે તે માટે કોઈ કાયદો મનાઈ ન કરી શકે.”",
+      "ખેતીના કાયદાના વિરોધમાં; “ખેડૂત જમીનનો માલિક છે.”",
+      "પાણીના કાયદાના વિરોધમાં; “ધરતી પર પાણી સૌ કોઈ માટે છે.”"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 7: પાણી સાથેના પ્રયોગ (પાના નં.: 66)",
+    "exp": "ઈ.સ. 1930 માં બ્રિટિશરોના મીઠા પરના કર અને કાયદાના વિરોધમાં ગાંધીજીએ કહ્યું હતું કે, “જે વસ્તુ પ્રકૃતિ તરફથી મફતમાં મળે છે તે માટે કોઈ કાયદો મનાઈ ન કરી શકે” અને અમદાવાદથી દાંડીયાત્રા કરી હતી."
+  },
+  {
+    "q": "પ્રશ્ન 101: મેલેરિયાના ફેલાવા અને તેની તપાસ અંગે નીચેનામાંથી કયું વિધાન સાચું છે?",
+    "options": [
+      "બધા જ પ્રકારના મચ્છરના કરડવાથી મેલેરિયા ફેલાય છે.",
+      "મેલેરિયા માત્ર માદા એનોફિલિસ મચ્છર દ્વારા ફેલાય છે અને તેની ખાતરી કાચની સ્લાઈડ પર લોહી લઈ સૂક્ષ્મદર્શક યંત્ર (માઈક્રોસ્કોપ) વડે તપાસ કરીને થાય છે.",
+      "મેલેરિયાની તપાસ માટે મચ્છર જ્યાં કરડ્યો હોય ત્યાંથી જ લોહી લેવું ફરજિયાત છે.",
+      "મેલેરિયાની તપાસ માટે લોહી નહીં, પરંતુ માત્ર દર્દીના શરીરનું તાપમાન જ પૂરતું છે."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 67, 68)",
+    "exp": "મેલેરિયા ફક્ત માદા એનોફિલિસ મચ્છર દ્વારા ફેલાય છે. તેની તપાસ માટે આંગળીમાંથી 2-3 ટીપાં લોહી કાચની સ્લાઈડ પર લઈને માઈક્રોસ્કોપ વડે જોવામાં આવે છે."
+  },
+  {
+    "q": "પ્રશ્ન 102: પાના નં. 69 પર આપેલા વિપુલના ‘દાક્તરી રોગનિદાન રિપૉર્ટ’ (Clinical Pathology Report) મુજબ મેલેરિયાનાં મુખ્ય લક્ષણો તરીકે કઈ વિગત નોંધાયેલી છે?",
+    "options": [
+      "સતત માથાનો દુખાવો અને ચક્કર આવવા",
+      "ઠંડી અને ધ્રુજારી સાથે તાવ (Fever with chills and Rigors)",
+      "પેટમાં દુખાવો અને ઊલટી-ઝાડા",
+      "શરીર પર લાલ ચાઠાં પડવાં અને સાંધાનો દુખાવો"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 69)",
+    "exp": "વિપુલના રિપૉર્ટમાં ‘રોગની ઓળખ’ (Diagnosis) માં ‘Fever with chills and Rigors’ (ઠંડી અને ધ્રુજારી સાથે તાવ) તથા ‘Malarial Parasite Found in Blood Sample’ નોંધાયેલું છે."
+  },
+  {
+    "q": "પ્રશ્ન 103: પહેલાંના સમયમાં મેલેરિયાની દવા બનાવવા માટે કયા વૃક્ષની સુકાયેલી છાલના પાઉડરનો ઉપયોગ થતો હતો?",
+    "options": [
+      "નીલગિરિ",
+      "લીમડો",
+      "સિંકોના",
+      "અર્જુન"
+    ],
+    "ans": 2,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 69)",
+    "exp": "પહેલાંના સમયમાં સિંકોના નામના વૃક્ષની સુકાયેલી છાલના પાઉડરને પાણીમાં ઉકાળીને ગાળીને દર્દીને અપાતો હતો; હવે તેમાંથી ગોળીઓ બનાવવામાં આવે છે."
+  },
+  {
+    "q": "પ્રશ્ન 104: લોહીમાં હિમોગ્લોબિન કે લોહતત્ત્વની ઊણપથી કયો રોગ થાય છે અને તેના ઈલાજ માટે ડૉક્ટરે આરતીને કયા ખાદ્યપદાર્થો વધુ ખાવાની સલાહ આપી હતી?",
+    "options": [
+      "ડેન્ગ્યુ; દૂધ, દહીં, ઘી અને માખણ",
+      "પાંડુરોગ (Anaemia); ગોળ, આમળાં, બીટ અને લીલાં પાંદડાંવાળાં શાકભાજી",
+      "ચિકનગુનિયા; ફણગાવેલાં કઠોળ અને ફળો",
+      "પાંડુરોગ (Anaemia); માત્ર ચોખા, બટાટા અને કેળાં"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 69)",
+    "exp": "લોહીમાં હિમોગ્લોબિન કે લોહતત્ત્વ ઓછું હોવાથી પાંડુરોગ (Anaemia) થાય છે. તેની પૂર્તિ માટે ગોળ, આમળાં, બીટ અને લીલાં પાંદડાંવાળાં શાકભાજી વધુ ખાવાં જોઈએ."
+  },
+  {
+    "q": "પ્રશ્ન 105: 17 નવેમ્બર, 2007 ના સમાચારપત્રના લેખ મુજબ દિલ્લીની મ્યુનિસિપલ કૉર્પોરેશનની શાળાઓનાં બાળકોમાં જોવા મળેલા ‘પાંડુરોગ’ ની બાળકો પર કઈ અસરો થાય છે?",
+    "options": [
+      "શારીરિક અને માનસિક આરોગ્ય પર અસર થાય છે.",
+      "બાળકોનો વિકાસ સરખો થતો નથી અને ઊર્જાસ્તરમાં ઘટાડો થાય છે.",
+      "તેમની ભણવાની ક્ષમતાને પણ અસર થાય છે.",
+      "આપેલ તમામ"
+    ],
+    "ans": 3,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 70)",
+    "exp": "સમાચારપત્રના લેખ મુજબ, પાંડુરોગથી બાળકોનાં શારીરિક અને માનસિક આરોગ્ય, વિકાસ, ઊર્જાસ્તર તેમજ ભણવાની ક્ષમતા પર માઠી અસર થાય છે."
+  },
+  {
+    "q": "પ્રશ્ન 106: આરતીના લોહી તપાસના બે રિપૉર્ટ (તા. 13/01/2019 અને 30/06/2019) મુજબ, સામાન્ય સ્થિતિ (Normal Range) માં હિમોગ્લોબિન કેટલું હોવું જોઈએ અને લગભગ સાડા પાંચ મહિનામાં આરતીનું હિમોગ્લોબિન કેટલું વધ્યું?",
+    "options": [
+      "10 થી 14 gm/dl; 8 gm/dl થી વધીને 12 gm/dl થયું.",
+      "12 થી 16 gm/dl; 8 gm/dl થી વધીને 12.5 gm/dl થયું (4.5 gm/dl નો વધારો).",
+      "12 થી 16 gm/dl; 9 gm/dl થી વધીને 12.5 gm/dl થયું (3.5 gm/dl નો વધારો).",
+      "14 થી 18 gm/dl; 8 gm/dl થી વધીને 14 gm/dl થયું."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 70)",
+    "exp": "રિપૉર્ટ મુજબ હિમોગ્લોબિનની સામાન્ય રેન્જ 12 થી 16 gm/dl છે. આરતીનું હિમોગ્લોબિન 13/01/2019 ના રોજ 8 gm/dl હતું, જે 30/06/2019 ના રોજ વધીને 12.5 gm/dl (4.5 gm/dl નો વધારો) થયું હતું."
+  },
+  {
+    "q": "પ્રશ્ન 107: મચ્છરો દ્વારા ફેલાતા રોગો અને તેના નિયંત્રણ માટે શાળા બહાર લગાવેલા પોસ્ટર અંગે નીચેનામાંથી કઈ વિગત અયોગ્ય છે?",
+    "options": [
+      "મચ્છરો મેલેરિયા, ડેન્ગ્યુ અને ચિકનગુનિયા ફેલાવે છે.",
+      "પાણીની ટાંકી, કૂલરનું પાણી બદલવું અને ઘડા દર અઠવાડિયે સુકવવાં જોઈએ.",
+      "જે જગ્યાએ પાણી ભરાયું હોય ત્યાં કેરોસીનનો છંટકાવ કરવો જોઈએ.",
+      "મચ્છરો માત્ર વહેતા શુદ્ધ પાણીમાં જ ઈંડાં મૂકે છે, બંધિયાર પાણીમાં નહીં."
+    ],
+    "ans": 3,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 71)",
+    "exp": "મચ્છરો બંધિયાર (એકઠા થયેલા) પાણીમાં ઈંડાં મૂકે છે, તેથી ઘરની આસપાસ પાણી એકઠું ન થવા દેવાની અને ખાડા પૂરી દેવાની સૂચના પોસ્ટરમાં અપાઈ છે."
+  },
+  {
+    "q": "પ્રશ્ન 108: ‘પોરા’ (બાળમચ્છર) અંગે નીચેના વિધાનો ધ્યાનમાં લો:\nવિધાન 1: પોરા એ મચ્છરોએ પાણીમાં મૂકેલાં ઈંડાંમાંથી બનેલાં મચ્છરનાં બચ્ચાં છે, જે મચ્છર જેવાં દેખાતાં નથી.\nવિધાન 2: તે પાણીમાં ભૂખરા રંગના નાના દોરા જેવાં તરતાં દેખાય છે.\nઉપરનામાંથી કયું/કયાં વિધાન સાચું/સાચાં છે?",
+    "options": [
+      "માત્ર વિધાન 1 સાચું છે.",
+      "માત્ર વિધાન 2 સાચું છે.",
+      "વિધાન 1 અને 2 બંને સાચાં છે.",
+      "વિધાન 1 અને 2 બંને ખોટાં છે."
+    ],
+    "ans": 2,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 71, 72)",
+    "exp": "નિશાએ ઘરની પાછળના જૂના ઘડામાં ભરાયેલા પાણીમાં ભૂખરા રંગના નાના દોરા જેવાં ‘પોરા’ જોયાં હતાં, જે મચ્છરોએ પાણીમાં મૂકેલાં ઈંડાંમાંથી બનેલાં બચ્ચાં હોય છે."
+  },
+  {
+    "q": "પ્રશ્ન 109: પ્રકરણ 8 ના સંવાદ મુજબ, શાઝિયાકાકીએ હરપ્રીતને જણાવ્યું હતું કે માખીઓ કરડતી નથી છતાં તે ખાસ કરીને કયા રોગો ફેલાવે છે?",
+    "options": [
+      "ચામડીના રોગો",
+      "પેટના રોગો",
+      "શ્વાસના રોગો",
+      "આંખના રોગો"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 72)",
+    "exp": "હરપ્રીતના જણાવ્યા મુજબ શાઝિયાકાકીએ કહ્યું હતું કે માખીઓ પણ રોગ ફેલાવે છે, ખાસ કરીને પેટના રોગ."
+  },
+  {
+    "q": "પ્રશ્ન 110: પાણીની ટાંકીમાં માછલીઓ મૂકવાનું અને બંધિયાર પાણી પર તેલ/કેરોસીન છાંટવાનું શા માટે કહેવામાં આવે છે?",
+    "options": [
+      "માછલીઓ પાણીને ઠંડું રાખે છે અને તેલ પાણીને શુદ્ધ કરે છે.",
+      "માછલીઓ પાણીમાં રહેલા મચ્છરનાં પોરાને ખાઈ જાય છે અને તેલનું પડ પાણી પર ફેલાતાં પોરાને શ્વાસ (ઓક્સિજન) મળતો બંધ થવાથી તે નાશ પામે છે.",
+      "માછલીઓ પાણીમાં લીલ ઉગાડે છે અને તેલ પાણીનું બાષ્પીભવન અટકાવે છે.",
+      "માછલીઓ પાણીનો સ્વાદ સુધારે છે અને તેલ પાણીની દુર્ગંધ દૂર કરે છે."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 71, 72)",
+    "exp": "ટાંકીમાં માછલીઓ મૂકવાથી તે મચ્છરનાં ઈંડાં અને પોરા ખાઈ જાય છે, તથા પાણી પર તેલ કે કેરોસીન છાંટવાથી તેનું પાતળું પડ પાણી પર ફેલાઈ જાય છે જેનાથી મચ્છરના પોરા મરી જાય છે."
+  },
+  {
+    "q": "પ્રશ્ન 111: પાના નં. 74 પર આપેલા બાળકોના ‘તપાસ-અહેવાલ’ (જૂથ 1) મુજબ, ચોમાસામાં પાણીના નળની આસપાસ જોવા મળતી લીલી લપસણી ‘લીલ’ શું છે?",
+    "options": [
+      "પાણીમાં રહેલા સૂક્ષ્મ જીવજંતુઓનું જૂથ",
+      "એક વનસ્પતિ જેવું (નાના છોડ કે જે પાણીમાં ઊગે છે)",
+      "પાણીમાં ઓગળેલા ક્ષારનું પડ",
+      "મચ્છરોના પોરાનો એક પ્રકાર"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 74)",
+    "exp": "જૂથ 1 ના અહેવાલ મુજબ, લીલ (એક વનસ્પતિ જેવું) નાના છોડ છે જે પાણીમાં ઊગે છે અને ચોમાસામાં ખૂબ જ ફેલાય છે, જેના કારણે નળની આસપાસ લપસણું થઈ જાય છે."
+  },
+  {
+    "q": "પ્રશ્ન 112: ‘મેલેરિયા’ શબ્દનો શાબ્દિક અર્થ શું થાય છે અને અગાઉ લોકો આ રોગ અંગે શું માનતા હતા?",
+    "options": [
+      "‘ગંદું પાણી’; લોકો માનતા કે ગંદું પાણી પીવાથી આ રોગ થાય છે.",
+      "‘ગંદી હવા’; લોકો માનતા કે કીચડના ગંદા વાયુથી આ રોગ થાય છે.",
+      "‘ઝેરી ડંખ’; લોકો માનતા કે માખીના ડંખથી આ રોગ થાય છે.",
+      "‘ઠંડો તાવ’; લોકો માનતા કે માત્ર શિયાળામાં જ આ રોગ થાય છે."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 75)",
+    "exp": "અગાઉ લોકો માનતા કે કીચડના ગંદા વાયુથી આ રોગ થાય છે, એટલે જ તેનું નામ ‘મેલેરિયા’ પડ્યું, જેનો અર્થ “ગંદી હવા” થાય છે."
+  },
+  {
+    "q": "પ્રશ્ન 113: વૈજ્ઞાનિક રોનાલ્ડ રોસે મેલેરિયાના જીવાણુઓની શોધ માટેના પ્રયોગો ભારતની કઈ હૉસ્પિટલમાં કર્યા હતા અને પ્રયોગ માટે મચ્છર કરડાવનાર દર્દીને તેના બદલામાં શું આપવામાં આવતું હતું?",
+    "options": [
+      "દિલ્લીની હૉસ્પિટલમાં; એક રૂપિયો",
+      "સિકંદરાબાદની હૉસ્પિટલમાં; એક “આનો” (અગાઉના સમયનું ચલણ)",
+      "કોલકાતાની હૉસ્પિટલમાં; એક પૈસો",
+      "મુંબઈની હૉસ્પિટલમાં; મફત દવા"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 75)",
+    "exp": "રોનાલ્ડ રોસે સિકંદરાબાદની હૉસ્પિટલમાં મચ્છરોને ચીરીને માઈક્રોસ્કોપથી અવલોકન કર્યું હતું અને મચ્છર કરડાવવાના બદલામાં દર્દીને એક “આનો” આપવામાં આવતો હતો."
+  },
+  {
+    "q": "પ્રશ્ન 114: રોનાલ્ડ રોસને મેલેરિયા ફેલાવતા જીવાણુઓની શોધ માટે ક્યારે નોબલ પારિતોષિક મળ્યું અને ઈ.સ. 1905 માં મરણપથારીએ તેમના અંતિમ શબ્દો કયા હતા?",
+    "options": [
+      "ડિસેમ્બર, 1902; “હું કંઈક શોધીશ, હું કંઈક નવું શોધીશ.”",
+      "નવેમ્બર, 1902; “મચ્છરો જ મેલેરિયા ફેલાવે છે.”",
+      "ડિસેમ્બર, 1905; “હું કંઈક શોધીશ, હું કંઈક નવું શોધીશ.”",
+      "ઑક્ટોબર, 1901; “વિજ્ઞાન ક્યારેય અટકતું નથી.”"
+    ],
+    "ans": 0,
+    "unit": "પ્રકરણ 8: મચ્છર : રોગો અને સારવાર (પાના નં.: 75)",
+    "exp": "ડિસેમ્બર, 1902 માં રોનાલ્ડ રોસને નોબલ પારિતોષિક મળ્યું હતું અને ઈ.સ. 1905 માં મરણપથારીએ તેમના અંતિમ શબ્દો હતા: “હું કંઈક શોધીશ, હું કંઈક નવું શોધીશ.”"
+  },
+  {
+    "q": "પ્રશ્ન 115: પ્રકરણ 9 (‘ચઢીએ ઊંચાં ચઢાણ !’) માં વર્ણવેલી પર્વતારોહણ છાવણી કઈ સંસ્થામાં અને કયા સ્થળે યોજાઈ હતી?",
+    "options": [
+      "હિમાલયન માઉન્ટેનિયરિંગ ઈન્સ્ટિટ્યૂટ, દાર્જિલિંગ",
+      "નહેરુ પર્વતારોહણ સંસ્થા, ઉત્તરકાશી",
+      "અટલ બિહારી વાજપેયી પર્વતારોહણ સંસ્થા, મનાલી",
+      "પંડિત દીનદયાળ પર્વતારોહણ સંસ્થા, માઉન્ટ આબુ"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 9: ચઢીએ ઊંચાં ચઢાણ ! (પાના નં.: 76)",
+    "exp": "આ પર્વતારોહણ છાવણી ફેબ્રુઆરી 2, 1984 થી નહેરુ પર્વતારોહણ સંસ્થા, ઉત્તરકાશી ખાતે યોજાઈ હતી, જેમાં 20 કેન્દ્રીય વિદ્યાલયના શિક્ષકો અને અન્ય મહિલાઓ જોડાઈ હતી."
+  },
+  {
+    "q": "પ્રશ્ન 116: ઉત્તરકાશીની પર્વતારોહણ છાવણીમાં સાહસિક પ્રવૃત્તિઓના અભ્યાસક્રમના માર્ગદર્શક કોણ હતા અને તેમણે સંગીતા મેડમને કયા જૂથના નાયક બનાવ્યાં હતાં?",
+    "options": [
+      "કર્નલ રામસિંઘ; જૂથ 5",
+      "બ્રિગેડિઅર જ્ઞાનસિંઘ; જૂથ 7",
+      "મેજર ધ્યાનસિંઘ; જૂથ 7",
+      "બ્રિગેડિઅર જ્ઞાનસિંઘ; જૂથ 3"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 9: ચઢીએ ઊંચાં ચઢાણ ! (પાના નં.: 76, 77, 79)",
+    "exp": "બ્રિગેડિઅર જ્ઞાનસિંઘ સાહસિક પ્રવૃત્તિઓના અભ્યાસક્રમના માર્ગદર્શક હતા અને તેમણે સંગીતા મેડમને જૂથ 7 ના નાયક બનાવ્યાં હતાં."
+  },
+  {
+    "q": "પ્રશ્ન 117: પર્વતારોહણમાં ‘જૂથનાયકની જવાબદારીઓ’ અંગે નીચેનામાંથી કયું વિધાન અસત્ય છે?",
+    "options": [
+      "બીજાને તેમનો સામાન લઈ જવામાં મદદ કરવી.",
+      "જૂથનાયકે સૌથી આગળ ચાલવું અને બાકીના જૂથને પાછળ રાખવું.",
+      "રોકાણ અને આરામ કરવા સારી જગ્યા શોધવી તથા જૂથ માટે જમવાની વ્યવસ્થા કરવી.",
+      "બીજાએ કરેલી ભૂલ માટે પણ સજા ભોગવવા તૈયાર રહેવું."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 9: ચઢીએ ઊંચાં ચઢાણ ! (પાના નં.: 77)",
+    "exp": "પર્વતારોહણમાં જૂથનાયકની જવાબદારી “જૂથને આગળ જવા દેવું અને જૂથનાયકે પાછળ રહેવું” તે છે, જેથી કોઈ સભ્ય પાછળ રહી ન જાય. તેથી વિધાન (B) અસત્ય છે."
+  },
+  {
+    "q": "પ્રશ્ન 118: જૂથ 7 માં ભારતનાં કયાં રાજ્યોની છોકરીઓ હતી અને મિઝોરમથી આવેલી કઈ છોકરી માત્ર મિઝો ભાષા જ બોલી શકતી હતી?",
+    "options": [
+      "અસમ, મણિપુર, મિઝોરમ, મેઘાલય અને નાગાલેન્ડ; ખાનદોન્બી",
+      "અસમ, ત્રિપુરા, સિક્કિમ, મિઝોરમ અને અરુણાચલ; ખાનદોન્બી",
+      "મણિપુર, મિઝોરમ, મેઘાલય અને બિહાર; સૂર્યમણિ",
+      "ઉત્તરાખંડ, હિમાચલ, અસમ અને મિઝોરમ; ખાનદોન્બી"
+    ],
+    "ans": 0,
+    "unit": "પ્રકરણ 9: ચઢીએ ઊંચાં ચઢાણ ! (પાના નં.: 78)",
+    "exp": "જૂથ 7 માં અસમ, મણિપુર, મિઝોરમ, મેઘાલય અને નાગાલેન્ડની છોકરીઓ હતી. મિઝોરમથી આવેલી ‘ખાનદોન્બી’ ફક્ત મિઝો ભાષા બોલતી હતી."
+  },
+  {
+    "q": "પ્રશ્ન 119: પર્વતારોહણ છાવણીમાં સવારના નાસ્તામાં શક્તિ માટે અને ઠંડીમાં ગરમી જાળવવા માટે શું આપવામાં આવતું હતું?",
+    "options": [
+      "વિટામિન ‘ડી’, કૅલ્શિયમની ગોળીઓ અને ગરમ ચા",
+      "વિટામિન ‘સી’, લોહતત્ત્વની ગોળીઓ અને ગરમ ચોકલેટી દૂધ",
+      "ગ્લુકોઝનું પાણી, બિસ્કિટ અને ફળો",
+      "વિટામિન ‘એ’, ગોળ-ચણા અને સૂપ"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 9: ચઢીએ ઊંચાં ચઢાણ ! (પાના નં.: 78)",
+    "exp": "5 ફેબ્રુઆરી, 1984 ની નોંધ મુજબ સવારના નાસ્તામાં શક્તિ માટે અને ઠંડીમાં ગરમી જાળવવા માટે વિટામિન ‘સી’, લોહતત્ત્વની ગોળીઓ અને ગરમ ચોકલેટી દૂધ આપવામાં આવ્યું હતું."
+  },
+  {
+    "q": "પ્રશ્ન 120: ઝડપથી વહેતી ઠંડી નદી પાર કરવા માટે નદીના બંને કાંઠે જાડું દોરડું શાની સાથે મજબૂત બાંધવામાં આવ્યું હતું?",
+    "options": [
+      "મોટા વૃક્ષોની ડાળીઓ સાથે",
+      "ખીલા કે “મેખ” સાથે",
+      "લોખંડના થાંભલા સાથે",
+      "પથ્થરોના ઢગલા સાથે"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 9: ચઢીએ ઊંચાં ચઢાણ ! (પાના નં.: 78, 79)",
+    "exp": "નદી પર એક કાંઠાથી બીજા કાંઠા સુધી જાડું દોરડું બંને બાજુથી ખીલા કે “મેખ” સાથે મજબૂત બાંધેલું હતું અને કમર પરના દોરડાની કડી તેમાં પરોવીને નદી પાર કરાતી હતી."
+  },
+  {
+    "q": "પ્રશ્ન 121: 10 ફેબ્રુઆરી, 1984 ના રોજ પર્વતારોહકોને કેટલી ઊંચાઈએ આવેલા ‘ટેકલા ગામ’ પહોંચવા માટે 15 કિમી ચાલવાનું હતું?",
+    "options": [
+      "1200 મીટર",
+      "1600 મીટર",
+      "2000 મીટર",
+      "2600 મીટર"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 9: ચઢીએ ઊંચાં ચઢાણ ! (પાના નં.: 80)",
+    "exp": "10 ફેબ્રુઆરી, 1984 ની ડાયરી મુજબ, ટેકલા ગામ 1600 મીટરની ઊંચાઈએ હતું અને ત્યાં પહોંચવા માટે 15 કિમી ચાલવાનું હતું."
+  },
+  {
+    "q": "પ્રશ્ન 122: ટેકલા ગામ પાસે ખડક ચઢાણની તાલીમ દરમિયાન પર્વતારોહકોએ કર્નલ રામસિંઘને કેટલા મીટરની ઊંચાઈએ સપાટ ખડક ઉપર ખીલા અને દોરડા સાથે ઊભેલા જોયા હતા?",
+    "options": [
+      "50 મીટર",
+      "75 મીટર",
+      "90 મીટર",
+      "120 મીટર"
+    ],
+    "ans": 2,
+    "unit": "પ્રકરણ 9: ચઢીએ ઊંચાં ચઢાણ ! (પાના નં.: 80)",
+    "exp": "પર્વતારોહકોએ કર્નલ રામસિંઘને 90 (નેવું) મીટરની ઊંચાઈએ સપાટ ખડક ઉપર ખીલા અને દોરડા સાથે ઊભેલા જોયા હતા."
+  },
+  {
+    "q": "પ્રશ્ન 123: ખડક પર ચઢતી વખતે પ્રશિક્ષક દ્વારા શરીરની સ્થિતિ અંગે કઈ ચોક્કસ સૂચના આપવામાં આવી હતી?",
+    "options": [
+      "શરીર 45° ના ખૂણે રાખો અને પીઠ આગળની તરફ વાળીને રાખો.",
+      "શરીર 90° ના ખૂણે રાખો અને પીઠ સીધી રાખો, વાળશો નહિ.",
+      "શરીર 60° ના ખૂણે રાખો અને ઘૂંટણ ખડકને અડાડીને રાખો.",
+      "શરીર 180° ના ખૂણે ખડકને સમાંતર રાખો."
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 9: ચઢીએ ઊંચાં ચઢાણ ! (પાના નં.: 81)",
+    "exp": "ખડક ચઢતી વખતે “તમારું શરીર 90° ના ખૂણે રાખો, તમારી પીઠ સીધી રાખો, વાળશો નહિ” એવી સૂચના અપાઈ હતી."
+  },
+  {
+    "q": "પ્રશ્ન 124: પર્વતારોહણમાં ખડક પરથી નીચે ઊતરતી વખતે દોરડાનો ખાસ પ્રકારે ઉપયોગ કરવામાં આવે છે, તેને કયા નામથી ઓળખવામાં આવે છે?",
+    "options": [
+      "ટ્રેકિંગ",
+      "રેપલિંગ",
+      "ગ્લાઈડિંગ",
+      "ક્લાઈમ્બિંગ"
+    ],
+    "ans": 1,
+    "unit": "પ્રકરણ 9: ચઢીએ ઊંચાં ચઢાણ ! (પાના નં.: 81)",
+    "exp": "ખડક પરથી નીચે ઊતરવા માટે દોરડાના ખાસ પ્રકારના ઉપયોગને “રેપલિંગ” (Rappelling) કહેવાય છે."
+  },
+  {
+    "q": "પ્રશ્ન 125: નીચેનાં જોડકાં યોગ્ય રીતે જોડો (પ્રકરણ 8 અને 9 નાં પાત્રો/વ્યક્તિવિશેષ અને તેમની ઓળખ):\nવિભાગ - અ (નામ):\n1. ડૉ. શબનમ | 2. રોનાલ્ડ રોસ | 3. બ્રિગેડિઅર જ્ઞાનસિંઘ | 4. ખાનદોન્બી\nવિભાગ - બ (ઓળખ / વિગત):\n(a) સિકંદરાબાદમાં મેલેરિયાના જીવાણુઓની શોધ કરનાર વૈજ્ઞાનિક | (b) લોહીવાળી સ્લાઈડને માઈક્રોસ્કોપ વડે તપાસનાર | (c) મિઝોરમની છોકરી જે માત્ર મિઝો ભાષા બોલે છે | (d) પર્વતારોહણ છાવણીના માર્ગદર્શક",
+    "options": [
+      "1-b, 2-a, 3-d, 4-c",
+      "1-a, 2-b, 3-d, 4-c",
+      "1-b, 2-d, 3-a, 4-c",
+      "1-b, 2-a, 3-c, 4-d"
+    ],
+    "ans": 0,
+    "unit": "પ્રકરણ 8 અને 9 (પાના નં.: 68, 75, 76, 78)",
+    "exp": "ડૉ. શબનમ માઈક્રોસ્કોપથી લોહીની સ્લાઈડ તપાસે છે, રોનાલ્ડ રોસે મેલેરિયાના જીવાણુ શોધ્યા, બ્રિગેડિઅર જ્ઞાનસિંઘ પર્વતારોહણ છાવણીના માર્ગદર્શક હતા અને ખાનદોન્બી મિઝોરમની છોકરી હતી."
+  }
+];
+
+let studentName = "", studentPhone = "", studentEmail = "";
+let currentQ = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let flaggedQuestions = new Array(questions.length).fill(false);
+let startTime, timerInterval;
+
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+    const isDark = document.body.classList.contains("dark-mode");
+    const btn = document.getElementById("themeToggleBtn");
+    btn.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i> લાઈટ મોડ' : '<i class="fa-solid fa-moon"></i> ડાર્ક મોડ';
+}
+
+function showNotice(msg, type = "info") {
+    const box = document.getElementById("noticeMsg");
+    box.className = "msg-box " + (type === "error" ? "msg-error" : "msg-info");
+    box.innerText = msg;
+    box.style.display = "block";
+    setTimeout(() => { box.style.display = "none"; }, 6000);
+}
+
+/* ૧. ઑથેન્ટિકેશન & OTP */
+function requestOTP() {
+    studentName = document.getElementById("name").value.trim();
+    studentPhone = document.getElementById("phone").value.trim();
+    studentEmail = document.getElementById("email").value.trim();
+
+    if (!studentName || studentPhone.length < 10 || !studentEmail.includes("@")) {
+        showNotice("કૃપા કરીને પૂરું નામ, ૧૦ અંકનો સાચો મોબાઇલ નંબર અને માન્ય ઇમેઇલ દાખલ કરો.", "error");
+        return;
+    }
+
+    const btn = document.getElementById("getOtpBtn");
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> OTP મોકલાઈ રહ્યો છે...';
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({
+            action: "sendOTP",
+            name: studentName,
+            email: studentEmail
+        })
+    })
+    .then(function() {
+        showNotice("આપના ઈમેઈલ પર ૪ અંકનો OTP મોકલવામાં આવ્યો છે. ઇનબોક્સ/સ્પામ તપાસો.", "info");
+        document.getElementById("otpContainer").style.display = "block";
+        btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> OTP ફરીથી મોકલો';
+        btn.disabled = false;
+    })
+    .catch(function() {
+        showNotice("OTP મોકલવામાં ક્ષતિ આવી. ફરી પ્રયાસ કરો.", "error");
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> OTP મેળવો અને આગળ વધો';
+    });
+}
+
+function verifyAndStart() {
+    const enteredOTP = document.getElementById("otpInput").value.trim();
+    if (enteredOTP.length !== 4) {
+        showNotice("કૃપા કરીને ૪ અંકનો સાચો OTP દાખલ કરો.", "error");
+        return;
+    }
+
+    const vBtn = document.getElementById("verifyBtn");
+    vBtn.disabled = true;
+    vBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ચકાસણી ચાલુ છે...';
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({
+            action: "verifyOTP",
+            email: studentEmail,
+            otp: enteredOTP
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "success" && data.verified) {
+            document.getElementById("loginScreen").style.display = "none";
+            document.getElementById("quizScreen").style.display = "block";
+            initQuestionPalette();
+            startTime = new Date();
+            timerInterval = setInterval(updateTimer, 1000);
+            loadQuestion();
+        } else {
+            showNotice("ખોટો OTP અથવા સમય વીતી ગયો છે! ફરી ચકાસો.", "error");
+            vBtn.disabled = false;
+            vBtn.innerHTML = '<i class="fa-solid fa-unlock-keyhole"></i> OTP ચકાસો અને મોક ટેસ્ટ શરૂ કરો';
+        }
+    })
+    .catch(() => {
+        showNotice("ચકાસણીમાં ભૂલ થઈ. ફરી પ્રયાસ કરો.", "error");
+        vBtn.disabled = false;
+        vBtn.innerHTML = '<i class="fa-solid fa-unlock-keyhole"></i> OTP ચકાસો અને મોક ટેસ્ટ શરૂ કરો';
+    });
+}
+
+/* ૨. ટાઈમર */
+function updateTimer() {
+    const elapsed = Math.floor((new Date() - startTime) / 1000);
+    const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
+    const secs = String(elapsed % 60).padStart(2, '0');
+    document.getElementById("timerDisplay").innerText = `${mins}:${secs}`;
+}
+
+/* ૩. પ્રશ્ન પેલેટ (Question Palette 1-50) */
+function initQuestionPalette() {
+    const container = document.getElementById("questionGridContainer");
+    container.innerHTML = "";
+    for (let i = 0; i < questions.length; i++) {
+        const pill = document.createElement("div");
+        pill.className = "q-pill";
+        pill.id = `qPill_${i}`;
+        pill.innerText = i + 1;
+        pill.onclick = () => jumpToQuestion(i);
+        container.appendChild(pill);
+    }
+    updatePaletteStats();
+}
+
+function updatePaletteStats() {
+    let answered = 0;
+    for (let i = 0; i < questions.length; i++) {
+        const pill = document.getElementById(`qPill_${i}`);
+        if (!pill) continue;
+        pill.className = "q-pill";
+        
+        if (i === currentQ) {
+            pill.classList.add("status-current");
+        }
+        if (flaggedQuestions[i]) {
+            pill.classList.add("status-flagged");
+        } else if (userAnswers[i] !== null) {
+            pill.classList.add("status-answered");
+            answered++;
+        }
+    }
+    const totalAns = userAnswers.filter(a => a !== null).length;
+    document.getElementById("answeredCountBadge").innerText = `${totalAns} / ${questions.length} પૂર્ણ`;
+}
+
+function jumpToQuestion(idx) {
+    currentQ = idx;
+    loadQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ૪. પ્રશ્ન લોડિંગ અને Flagging */
+function loadQuestion() {
+    const q = questions[currentQ];
+    document.getElementById("qProgress").innerText = `પ્રશ્ન ${currentQ + 1} / ${questions.length}`;
+    document.getElementById("unitBadge").innerText = `📘 ${q.unit}`;
+    document.getElementById("questionText").innerText = q.q;
+
+    // Flag button update
+    const flagBtn = document.getElementById("flagBtn");
+    if (flaggedQuestions[currentQ]) {
+        flagBtn.className = "btn-flag active-flag";
+        flagBtn.innerHTML = '<i class="fa-solid fa-bookmark"></i> Flag કરેલ છે 🚩';
+    } else {
+        flagBtn.className = "btn-flag";
+        flagBtn.innerHTML = '<i class="fa-regular fa-bookmark"></i> Flag (રિવ્યુ માટે)';
+    }
+
+    const optContainer = document.getElementById("optionsContainer");
+    optContainer.innerHTML = "";
+
+    q.options.forEach((opt, idx) => {
+        const label = document.createElement("label");
+        label.className = "option-label";
+        const isChecked = userAnswers[currentQ] === idx ? "checked" : "";
+        label.innerHTML = `
+            <input type="radio" name="opt" value="${idx}" ${isChecked} onchange="onOptionSelect(${idx})">
+            <span><strong>(${String.fromCharCode(65 + idx)})</strong> ${opt}</span>
+        `;
+        optContainer.appendChild(label);
+    });
+
+    document.getElementById("prevBtn").style.visibility = (currentQ === 0) ? "hidden" : "visible";
+    document.getElementById("nextBtn").innerHTML = (currentQ === questions.length - 1) 
+        ? '<i class="fa-solid fa-flag-checkered"></i> કસોટી પૂર્ણ કરો' 
+        : 'આગળ <i class="fa-solid fa-arrow-right"></i>';
+
+    updatePaletteStats();
+}
+
+function onOptionSelect(idx) {
+    userAnswers[currentQ] = idx;
+    updatePaletteStats();
+}
+
+function toggleFlagCurrentQuestion() {
+    flaggedQuestions[currentQ] = !flaggedQuestions[currentQ];
+    loadQuestion();
+}
+
+function prevQuestion() {
+    if (currentQ > 0) {
+        currentQ--;
+        loadQuestion();
+    }
+}
+
+function nextQuestion() {
+    if (currentQ < questions.length - 1) {
+        currentQ++;
+        loadQuestion();
+    } else {
+        confirmSubmitQuiz();
+    }
+}
+
+function confirmSubmitQuiz() {
+    const unans = userAnswers.filter(a => a === null).length;
+    const flagCount = flaggedQuestions.filter(f => f === true).length;
+    
+    let msg = "શું આપ ખરેખર કસોટી સબમિટ કરવા માંગો છો?";
+    if (unans > 0 || flagCount > 0) {
+        msg = `ધ્યાન આપો:
+- ${unans} પ્રશ્નોના ઉત્તર બાકી છે.
+- ${flagCount} પ્રશ્નો Flag કરેલા છે.
+
+શું આપ કસોટી સબમિટ કરવા માંગો છો?`;
+    }
+    
+    if (confirm(msg)) {
+        submitQuiz();
+    }
+}
+
+/* ૫. સબમિશન અને પરિણામ */
+function submitQuiz() {
+    clearInterval(timerInterval);
+    const elapsed = Math.floor((new Date() - startTime) / 1000);
+    const mins = Math.floor(elapsed / 60);
+    const secs = elapsed % 60;
+    const formattedTime = `${mins} મિનિટ ${secs} સેકન્ડ`;
+
+    let score = 0;
+    let wrongIndices = [];
+    questions.forEach((q, i) => {
+        if (userAnswers[i] === q.ans) {
+            score++;
+        } else {
+            wrongIndices.push(i);
+        }
+    });
+    const percent = ((score / questions.length) * 100).toFixed(2);
+    const flagCount = flaggedQuestions.filter(f => f === true).length;
+
+    document.getElementById("quizScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "block";
+
+    document.getElementById("resName").innerText = studentName;
+    document.getElementById("resPhone").innerText = studentPhone;
+    document.getElementById("resTime").innerText = `${mins}m ${secs}s`;
+    document.getElementById("resScore").innerText = `${score} / ${questions.length}`;
+    document.getElementById("resPercent").innerText = `${percent}% ગુણાંક`;
+    document.getElementById("resCorrectCount").innerText = score;
+    document.getElementById("resWrongCount").innerText = questions.length - score;
+    document.getElementById("resFlagCount").innerText = flagCount;
+
+    // ૧. માત્ર ખોટા પડેલા પ્રશ્નો રેન્ડર કરવા
+    renderWrongQuestions(wrongIndices);
+
+    // ૨. આપેલા જવાબો સાથેનું સંપૂર્ણ પ્રશ્નપત્ર
+    renderFullAnswerKey();
+
+    // ૩. મૂળ પ્રશ્નપત્ર (Blank Question Paper)
+    renderBlankPaper();
+
+    // ૪. Apps Script માટે HTML રિવ્યુ પેક કરવો
+    prepareAndSendBackendResult(score, percent, formattedTime);
+}
+
+function switchResultTab(tabName) {
+    document.getElementById("tabBtnWrong").classList.remove("active-tab");
+    document.getElementById("tabBtnAnswers").classList.remove("active-tab");
+    document.getElementById("tabBtnBlank").classList.remove("active-tab");
+
+    document.getElementById("tabContentWrong").style.display = "none";
+    document.getElementById("tabContentAnswers").style.display = "none";
+    document.getElementById("tabContentBlank").style.display = "none";
+
+    if (tabName === "wrong") {
+        document.getElementById("tabBtnWrong").classList.add("active-tab");
+        document.getElementById("tabContentWrong").style.display = "block";
+    } else if (tabName === "answers") {
+        document.getElementById("tabBtnAnswers").classList.add("active-tab");
+        document.getElementById("tabContentAnswers").style.display = "block";
+    } else if (tabName === "blank") {
+        document.getElementById("tabBtnBlank").classList.add("active-tab");
+        document.getElementById("tabContentBlank").style.display = "block";
+    }
+}
+
+function renderWrongQuestions(wrongIndices) {
+    const container = document.getElementById("wrongQuestionsList");
+    container.innerHTML = "";
+
+    if (wrongIndices.length === 0) {
+        container.innerHTML = `
+            <div style="text-align: center; padding: 35px; background: var(--container-bg); border-radius: 12px; border: 2px solid #10b981;">
+                <i class="fa-solid fa-circle-check fa-3x" style="color: #10b981; margin-bottom: 12px;"></i>
+                <h3 style="color: #065f46; font-size: 18px;">અભિનંદન! તમારો એક પણ પ્રશ્ન ખોટો પડ્યો નથી!</h3>
+                <p style="color: var(--subheading-color); font-size: 13.5px; margin-top: 6px;">આપે ૫૦ માંથી ૫૦ સંપૂર્ણ ગુણ મેળવી શ્રેષ્ઠ પ્રદર્શન કરેલ છે.</p>
+            </div>
+        `;
+        return;
+    }
+
+    wrongIndices.forEach((i) => {
+        const q = questions[i];
+        const userChoiceText = userAnswers[i] !== null ? q.options[userAnswers[i]] : "જવાબ આપ્યો નથી (ખાલી છોડેલ)";
+        const correctChoiceText = q.options[q.ans];
+
+        const item = document.createElement("div");
+        item.className = "review-item is-wrong";
+        item.innerHTML = `
+            <p style="font-weight: 800; font-size: 15px; margin-bottom: 8px; white-space: pre-wrap; tab-size: 4;">${q.q}</p>
+            <p style="margin: 4px 0; font-weight: 700; color: #b91c1c;">
+                ❌ તમારો ઉત્તર: ${userChoiceText}
+            </p>
+            <p style="margin: 4px 0; font-weight: 700; color: #047857;">
+                ✅ સાચો ઉત્તર: <strong>(${String.fromCharCode(65 + q.ans)}) ${correctChoiceText}</strong>
+            </p>
+            <div class="exp-box">
+                <div style="font-size: 11.5px; font-weight: 800; color: #2563eb; margin-bottom: 3px;">📘 ${q.unit}</div>
+                <strong>વિગતવાર સમજૂતી:</strong> ${q.exp}
+            </div>
+        `;
+        container.appendChild(item);
+    });
+}
+
+function renderFullAnswerKey() {
+    const container = document.getElementById("allAnswersList");
+    container.innerHTML = "";
+
+    questions.forEach((q, i) => {
+        const isCorrect = (userAnswers[i] === q.ans);
+        const userChoiceText = userAnswers[i] !== null ? q.options[userAnswers[i]] : "જવાબ આપ્યો નથી";
+
+        const item = document.createElement("div");
+        item.className = "review-item " + (isCorrect ? "is-correct" : "is-wrong");
+        item.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
+                <span style="font-weight: 800; font-size: 15px; white-space: pre-wrap; tab-size: 4;">${q.q}</span>
+                <span style="font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background:${isCorrect ? '#10b981' : '#ef4444'}; color:white; white-space:nowrap;">
+                    ${isCorrect ? '✅ સાચો' : '❌ ખોટો'}
+                </span>
+            </div>
+            <div style="margin: 6px 0; font-size: 13.5px;">
+                ${q.options.map((opt, oIdx) => `
+                    <div style="padding: 2px 0; ${oIdx === q.ans ? 'font-weight:bold; color:#047857;' : ''}">
+                        (${String.fromCharCode(65 + oIdx)}) ${opt} ${oIdx === q.ans ? '⭐ (સાચો ઉત્તર)' : ''}
+                    </div>
+                `).join('')}
+            </div>
+            <p style="margin: 6px 0; font-weight: 700;">
+                તમે પસંદ કરેલ જવાબ: <span style="color:${isCorrect ? '#047857' : '#b91c1c'};">${userChoiceText}</span>
+            </p>
+            <div class="exp-box">
+                <div style="font-size: 11.5px; font-weight: 800; color: #2563eb; margin-bottom: 3px;">📘 ${q.unit}</div>
+                <strong>સમજૂતી:</strong> ${q.exp}
+            </div>
+        `;
+        container.appendChild(item);
+    });
+}
+
+function renderBlankPaper() {
+    const container = document.getElementById("blankQuestionsList");
+    container.innerHTML = `
+        <div style="background: var(--card-gradient); padding: 14px; border-radius: 10px; margin-bottom: 14px; border: 1.5px solid var(--border-color); text-align: center;">
+            <h3 style="color: var(--heading-color); font-size: 16px; font-weight: 800;">📝 મૂળ પ્રશ્નપત્ર (Offline / Practice View)</h3>
+            <p style="color: var(--subheading-color); font-size: 12.5px;">આ પ્રશ્નપત્રમાં કોઈપણ જવાબ ટીક કરેલ નથી. તમે સ્વ-અધ્યયન કે પુનરાવર્તન માટે તેનો ઉપયોગ કરી શકો છો.</p>
+        </div>
+    `;
+
+    questions.forEach((q, i) => {
+        const box = document.createElement("div");
+        box.className = "blank-q-card";
+        box.innerHTML = `
+            <div style="font-weight: 800; font-size: 14.5px; margin-bottom: 8px; color: var(--heading-color); white-space: pre-wrap; tab-size: 4;">${q.q}</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13.5px; color: var(--text-color);">
+                ${q.options.map((opt, oIdx) => `
+                    <div style="background: var(--option-bg); padding: 7px 10px; border-radius: 6px; border: 1px solid var(--border-color);">
+                        <strong>(${String.fromCharCode(65 + oIdx)})</strong> ${opt}
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        container.appendChild(box);
+    });
+}
+
+function prepareAndSendBackendResult(score, percent, formattedTime) {
+    let emailReviewHtml = "";
+    
+    questions.forEach((q, i) => {
+        const isCorrect = (userAnswers[i] === q.ans);
+        const userChoiceText = userAnswers[i] !== null ? q.options[userAnswers[i]] : "જવાબ આપ્યો નથી";
+        const correctChoiceText = q.options[q.ans];
+
+        emailReviewHtml += `
+            <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-bottom: 12px; background-color: ${isCorrect ? '#f0fdf4' : '#fff1f2'};">
+                <p style="margin: 0 0 6px 0; font-weight: bold; color: #1e293b; white-space: pre-wrap;">${q.q}</p>
+                <p style="margin: 3px 0; color: ${isCorrect ? '#166534' : '#9f1239'};">
+                    <strong>પરીક્ષાર્થીનો ઉત્તર:</strong> ${userChoiceText} ${isCorrect ? '✅' : '❌'}
+                </p>
+                ${!isCorrect ? `<p style="margin: 3px 0; color: #166534; font-weight: bold;"><strong>સાચો ઉત્તર:</strong> (${String.fromCharCode(65 + q.ans)}) ${correctChoiceText}</p>` : ''}
+                <div style="background-color: #f8fafc; padding: 8px; border-radius: 4px; margin-top: 6px; font-size: 12.5px; border-left: 3px solid #2563eb;">
+                    <div style="color: #1e40af; font-weight: bold; margin-bottom: 2px;">📘 ${q.unit}</div>
+                    <strong>સમજૂતી:</strong> ${q.exp}
+                </div>
+            </div>
+        `;
+    });
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({
+            action: "submitResult",
+            dateTime: new Date().toLocaleString('gu-IN', { timeZone: 'Asia/Kolkata' }),
+            name: studentName,
+            phone: studentPhone,
+            email: studentEmail,
+            timeTaken: formattedTime,
+            score: `${score} / ${questions.length}`,
+            percentage: `${percent}%`,
+            subject: "ધોરણ 5 પર્યાવરણ ('આસપાસ') — સેટ - 3 (પ્રકરણ 5 થી 9: બીજ, જળ એ જ જીવન, પાણી સાથેના પ્રયોગ, મચ્છર, ચઢીએ ઊંચાં ચઢાણ !)",
+            detailedReviewHtml: emailReviewHtml,
+            repoName: "evslatesttest",
+            testFileName: "5stdpart3evs50question.html",
+            testUploadDate: "2026-11-29"
+        })
+    });
+}
+</script>
+</body>
+</html>
